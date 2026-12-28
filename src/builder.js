@@ -1,4 +1,17 @@
-export function buildHtml(marketData, analysis) {
+// 외부에서 긁어 온 문자열이 HTML 로 해석되지 않게 바꾼다.
+function escapeStrings(value) {
+  if (typeof value === 'string') {
+    return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  if (Array.isArray(value)) return value.map(escapeStrings);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, escapeStrings(v)]));
+  }
+  return value;
+}
+
+export function buildHtml(rawMarketData, analysis) {
+  const marketData = escapeStrings(rawMarketData);
   const { kospi, kosdaq, nasdaq, exchangeRate, exchangeChange, wti, nqFutures, sox, spx,
           eurostoxx, dax, ftse, nikkei, hangseng, shanghai, cnnFearGreed, foreignInvestor } = marketData;
   const { tags, bearScore, bearScoreMax, mode, allocations, details, scores, timestamp } = analysis;
@@ -354,6 +367,10 @@ export function buildHtml(marketData, analysis) {
 
     <div style="margin-top: 32px; padding: 14px 16px; background: rgba(255,77,109,0.06); border: 1px solid rgba(255,77,109,0.2); border-radius: 10px; font-size: 11px; color: var(--text-dim); text-align: center; line-height: 1.6;">
         ⚠️ 본 자료는 투자 참고용이며, 투자 권유가 아닙니다. 모든 투자 판단과 책임은 본인에게 있습니다.
+    </div>
+    <div style="margin-top: 12px; font-size: 11px; color: var(--text-dim); text-align: center; line-height: 1.6;">
+        GitHub Pages 로 제공하며 글꼴은 Google Fonts 에서 불러옵니다. 접속 기록은 각 제공자가 처리할 수 있고, 팝업을 닫은 시각은 이 브라우저에만 저장합니다.
+        <a href="https://bsjuuny2026.mycafe24.com/privacy.html" style="color: inherit;">운영자 문의처</a>
     </div>
 </body>
 <script>
