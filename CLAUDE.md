@@ -15,7 +15,7 @@
 ## 🛠 주요 명령어 및 작업 가이드
 
 - `npm run dev`: 지금 시장이 어떤 상태(Open/Closed)인지 로컬에서 즉시 확인하고 싶을 때 실행하세요.
-- `npm run build:deploy`: 상태를 확인한 뒤 그 결과를 GitHub Pages에 업데이트합니다. 
+- `npm run build:deploy`: 상태를 확인한 뒤 그 결과를 GitHub Pages에 업데이트합니다. **이 스크립트는 `docs/index.html`을 `main`에 직접 commit+push까지 합니다** — 테스트 중에 무심코 실행하지 마세요.
 
 ---
 
@@ -37,6 +37,10 @@
 ---
 
 ## 📁 주요 구성 요소
-- `src/scrapers/`: 각 거래소 사이트에서 일정을 가져오는 스크레이퍼 모음.
-- `docs/`: 실제 웹으로 서비스되는 상태 페이지 결과물.
+- `src/main.js`: 진입점/오케스트레이션.
+- `src/scraper.js`: 거래소 휴장일 일정을 가져오는 스크레이퍼 (폴더 아님, 단일 파일).
+- `src/logic.js`: 개장/휴장 판단 로직.
+- `src/builder.js`: `docs/index.html` 렌더링.
+- `src/notifier.js`: 텔레그램 알림.
+- `docs/`: 실제 웹으로 서비스되는 상태 페이지 결과물 (GitHub Pages가 이 폴더를 서빙).
 - `.env.local`: 알림 전송을 위한 텔레그램 토큰 설정.
